@@ -82,7 +82,7 @@
     <!-- version-tag: custom -->
     <import file="${sdk.dir}/tools/ant/build.xml" />
 
-	<target name="jar" depends="release">
+	<target name="jar" depends="gitAllInOneStartApi,release">
 		<delete file="bin/CWAC-Adapter.jar" />
     <jar destfile="bin/CWAC-Adapter.jar">
       <fileset dir="bin/classes">
@@ -93,4 +93,9 @@
     </jar>
 	</target>
 
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>
